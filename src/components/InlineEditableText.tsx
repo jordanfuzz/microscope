@@ -49,7 +49,6 @@ export function InlineEditableText({
     <Tag
       className="inline-text"
       tabIndex={0}
-      role="button"
       onClick={() => {
         setDraft(value);
         setEditing(true);

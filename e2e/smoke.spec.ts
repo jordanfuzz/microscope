@@ -10,10 +10,8 @@ test("create timeline -> period -> event -> scene and read it", async ({ page })
 
   // Open it — use .last() in case prior runs left duplicate "E2E World" entries
   await page.getByRole("link", { name: "E2E World" }).last().click();
-  // InlineEditableText renders the timeline name with role="button", not a heading.
-  // Use URL + "+ Add Period" button presence as the "page loaded" check instead.
-  await expect(page).toHaveURL(/\/timelines\//);
-  await expect(page.getByRole("button", { name: "+ Add Period" })).toBeVisible();
+  await page.waitForURL(/\/timelines\//);
+  await expect(page.getByRole("heading", { name: "E2E World" })).toBeVisible();
 
   // Add a period
   await page.getByRole("button", { name: "+ Add Period" }).click();

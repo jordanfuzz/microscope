@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect, vi } from "vitest";
 
 process.env.DATABASE_URL = "file:./test.db";
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));

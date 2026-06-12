@@ -53,7 +53,9 @@ export async function updateEvent(
 ) {
   const data = updateSchema.parse(input);
   const event = await prisma.event.update({ where: { id }, data });
+  const timelineId = await timelineIdForPeriod(event.periodId);
   revalidatePath(`/events/${id}`);
+  revalidatePath(`/timelines/${timelineId}`);
   return event;
 }
 

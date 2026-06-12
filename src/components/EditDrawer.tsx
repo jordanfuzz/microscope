@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, useEffect } from "react";
+import { useState, useTransition } from "react";
 
 export type DrawerField = {
   name: string;
@@ -10,35 +10,31 @@ export type DrawerField = {
   placeholder?: string;
 };
 
-export function EditDrawer({
-  open,
-  title,
-  fields,
-  onSubmit,
-  onClose,
-  submitLabel = "Save",
-}: {
+type EditDrawerProps = {
   open: boolean;
   title: string;
   fields: DrawerField[];
   onSubmit: (values: Record<string, string>) => void | Promise<void>;
   onClose: () => void;
   submitLabel?: string;
-}) {
-  const initial = Object.fromEntries(fields.map((f) => [f.name, f.value]));
-  const [values, setValues] = useState<Record<string, string>>(initial);
-  const [pending, startTransition] = useTransition();
+};
 
-  useEffect(() => {
-    if (open) {
-      setValues(Object.fromEntries(fields.map((f) => [f.name, f.value])));
-    }
-    // Reset only when the drawer opens; fields are intentionally excluded
-    // so typing doesn't re-trigger the reset mid-edit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
+export function EditDrawer({ open, ...rest }: EditDrawerProps) {
   if (!open) return null;
+  return <EditDrawerInner {...rest} />;
+}
+
+function EditDrawerInner({
+  title,
+  fields,
+  onSubmit,
+  onClose,
+  submitLabel = "Save",
+}: Omit<EditDrawerProps, "open">) {
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(fields.map((f) => [f.name, f.value])),
+  );
+  const [pending, startTransition] = useTransition();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
