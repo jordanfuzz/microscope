@@ -65,3 +65,12 @@ a:hover { text-decoration: underline; }
 .event-date { margin-left: 8px; font-size: 12px; color: var(--muted); }
 .drag-handle { background: none; border: 0; cursor: grab; color: var(--muted); font-size: 14px; padding: 0 6px; }
 .drag-handle:active { cursor: grabbing; }
+
+.scene-titlebar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.scene-body { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; line-height: 1.7; }
+.scene-body h1, .scene-body h2, .scene-body h3 { margin-top: 1.2em; }
+.md-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.md-tabs button { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+.md-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.md-textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+.md-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
