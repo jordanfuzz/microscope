@@ -6,3 +6,4 @@ tests
 e2e
 *.db
 *.db-journal
+.env*
