@@ -10,8 +10,8 @@
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset --force",
     "postinstall": "prisma generate",
-    "test": "vitest run",
-    "test:watch": "npm run pretest && vitest",
+    "test": "cross-env DATABASE_URL=file:./test.db vitest run",
+    "test:watch": "npm run pretest && cross-env DATABASE_URL=file:./test.db vitest",
     "pretest": "cross-env DATABASE_URL=file:./test.db prisma migrate deploy"
   },
   "dependencies": {
