@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.superpowers
+tests
+e2e
+*.db
+*.db-journal

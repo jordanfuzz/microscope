@@ -1,0 +1,12 @@
+services:
+  microscope:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "file:/data/prod.db"
+    volumes:
+      - microscope-data:/data
+
+volumes:
+  microscope-data:
