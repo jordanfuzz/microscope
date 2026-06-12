@@ -7,5 +7,10 @@ node_modules/
 .env*.local
 /prisma/*.db
 /prisma/*.db-journal
+*.db
+*.db-journal
+tsconfig.tsbuildinfo
 /test-results/
 /playwright-report/
+
+/src/generated/prisma
