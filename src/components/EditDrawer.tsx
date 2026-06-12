@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 
 export type DrawerField = {
   name: string;
@@ -28,6 +28,15 @@ export function EditDrawer({
   const initial = Object.fromEntries(fields.map((f) => [f.name, f.value]));
   const [values, setValues] = useState<Record<string, string>>(initial);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (open) {
+      setValues(Object.fromEntries(fields.map((f) => [f.name, f.value])));
+    }
+    // Reset only when the drawer opens; fields are intentionally excluded
+    // so typing doesn't re-trigger the reset mid-edit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   if (!open) return null;
 

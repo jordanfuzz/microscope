@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { EditDrawer } from "@/components/EditDrawer";
@@ -37,5 +38,31 @@ describe("EditDrawer", () => {
       <EditDrawer open={false} title="Add" fields={[]} onSubmit={vi.fn()} onClose={vi.fn()} />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("resets fields to their defaults each time it reopens", async () => {
+    function Harness() {
+      const [open, setOpen] = useState(true);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>reopen</button>
+          <EditDrawer
+            open={open}
+            title="Add"
+            fields={[{ name: "name", label: "Name", value: "" }]}
+            onSubmit={async () => setOpen(false)}
+            onClose={() => setOpen(false)}
+          />
+        </>
+      );
+    }
+    render(<Harness />);
+    // type into the field and submit -> drawer closes
+    await userEvent.type(screen.getByLabelText("Name"), "First");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    // reopen
+    await userEvent.click(screen.getByRole("button", { name: "reopen" }));
+    // the field must be empty again, NOT "First"
+    expect(screen.getByLabelText("Name")).toHaveValue("");
   });
 });
