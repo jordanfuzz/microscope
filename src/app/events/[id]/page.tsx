@@ -1,0 +1,43 @@
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { breadcrumbsForEvent } from "@/lib/breadcrumbs";
+import { EventHeader } from "@/components/EventHeader";
+import { SceneCard } from "@/components/SceneCard";
+import { AddSceneButton } from "@/components/AddSceneButton";
+import { createScene } from "@/app/actions/scenes";
+
+export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const event = await prisma.event.findUnique({
+    where: { id },
+    include: { scenes: { orderBy: { position: "asc" }, select: { id: true, title: true } } },
+  });
+  if (!event) notFound();
+
+  const trail = await breadcrumbsForEvent(id);
+
+  async function onAddScene(input: { title: string }) {
+    "use server";
+    await createScene({ eventId: id, title: input.title });
+  }
+
+  return (
+    <div>
+      <Breadcrumbs trail={trail} />
+      <EventHeader eventId={id} name={event.name} description={event.description} />
+      {event.scenes.length === 0 ? (
+        <p className="muted">No scenes yet.</p>
+      ) : (
+        <ul className="card-grid">
+          {event.scenes.map((s) => (
+            <SceneCard key={s.id} scene={s} />
+          ))}
+        </ul>
+      )}
+      <div style={{ marginTop: 16 }}>
+        <AddSceneButton onAddScene={onAddScene} />
+      </div>
+    </div>
+  );
+}
