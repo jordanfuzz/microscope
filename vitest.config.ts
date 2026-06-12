@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     globals: true,
     exclude: ["e2e/**", "node_modules/**"],
+    fileParallelism: false,
   },
   resolve: { alias: { "@": resolve(__dirname, "src") } },
 });
