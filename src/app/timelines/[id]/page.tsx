@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { PeriodCard } from "@/components/PeriodCard";
-import { createPeriod, updatePeriod } from "@/app/actions/periods";
+import { createPeriod, updatePeriod, movePeriod } from "@/app/actions/periods";
 import { createEvent } from "@/app/actions/events";
 import { TimelineHeader } from "@/components/TimelineHeader";
 import { AddPeriodButton } from "@/components/AddPeriodButton";
+import { PeriodListClient } from "@/components/PeriodListClient";
 
 export default async function TimelinePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,32 +32,30 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
     "use server";
     await createEvent({ periodId, name: input.name, description: input.description });
   }
+  async function onMovePeriod(
+    periodId: string,
+    neighbors: { beforeId: string | null; afterId: string | null },
+  ) {
+    "use server";
+    await movePeriod(periodId, neighbors);
+  }
 
   return (
     <div>
       <Breadcrumbs trail={[{ label: timeline.name, href: `/timelines/${id}` }]} />
       <TimelineHeader timelineId={id} name={timeline.name} description={timeline.description} />
-      <ul className="period-list">
-        {timeline.periods.map((p) => (
-          <PeriodCard
-            key={p.id}
-            period={{
-              id: p.id,
-              name: p.name,
-              description: p.description,
-              date: p.date,
-              events: p.events.map((e) => ({
-                id: e.id,
-                name: e.name,
-                description: e.description,
-                date: e.date,
-              })),
-            }}
-            onUpdate={onUpdatePeriod}
-            onAddEvent={onAddEvent}
-          />
-        ))}
-      </ul>
+      <PeriodListClient
+        periods={timeline.periods.map((p) => ({
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          date: p.date,
+          events: p.events.map((e) => ({ id: e.id, name: e.name, description: e.description, date: e.date })),
+        }))}
+        onUpdate={onUpdatePeriod}
+        onAddEvent={onAddEvent}
+        onMove={onMovePeriod}
+      />
       <AddPeriodButton onAddPeriod={onAddPeriod} />
     </div>
   );
