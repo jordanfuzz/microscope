@@ -1,13 +1,35 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { EventHeader } from "@/components/EventHeader";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
-vi.mock("@/app/actions/events", () => ({ updateEvent: vi.fn().mockResolvedValue(undefined) }));
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
+vi.mock("@/app/actions/events", () => ({
+  updateEvent: vi.fn().mockResolvedValue(undefined),
+  deleteEvent: vi.fn().mockResolvedValue(undefined),
+}));
+import { deleteEvent } from "@/app/actions/events";
 
 describe("EventHeader", () => {
+  beforeEach(() => vi.clearAllMocks());
+
   it("renders the current event date", () => {
-    render(<EventHeader eventId="e1" name="The Betrayal" description={null} date="Year 400" />);
+    render(<EventHeader eventId="e1" timelineId="t1" name="The Betrayal" description={null} date="Year 400" />);
     expect(screen.getByText("Year 400")).toBeInTheDocument();
+  });
+
+  it("shows a delete button", () => {
+    render(<EventHeader eventId="e1" timelineId="t1" name="The Betrayal" description={null} date={null} />);
+    expect(screen.getByRole("button", { name: "Delete event" })).toBeInTheDocument();
+  });
+
+  it("deletes after confirm and navigates to the owning timeline", async () => {
+    render(<EventHeader eventId="e1" timelineId="t1" name="The Betrayal" description={null} date={null} />);
+    await userEvent.click(screen.getByRole("button", { name: "Delete event" }));
+    expect(deleteEvent).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Delete" })); // confirm
+    expect(deleteEvent).toHaveBeenCalledWith("e1");
+    expect(push).toHaveBeenCalledWith("/timelines/t1");
   });
 });
