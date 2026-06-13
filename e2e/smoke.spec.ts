@@ -13,14 +13,16 @@ test("create timeline -> period -> event -> scene and read it", async ({ page })
   await page.waitForURL(/\/timelines\//);
   await expect(page.getByRole("heading", { name: "E2E World" })).toBeVisible();
 
-  // Add a period
+  // Add a period (with a date)
   await page.getByRole("button", { name: "+ Add Period" }).click();
   await page.getByLabel("Name").fill("The Long War");
+  await page.getByLabel("Date").fill("Year 400");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("The Long War")).toBeVisible();
+  await expect(page.getByText("Year 400")).toBeVisible();
 
-  // Expand and add an event
-  await page.getByRole("button", { name: /expand/i }).click();
+  // Expand the period by clicking the card, then add an event
+  await page.getByText("The Long War").click();
   await page.getByRole("button", { name: "+ Add Event" }).click();
   await page.getByLabel("Name").fill("The Betrayal");
   await page.getByRole("button", { name: "Save" }).click();
