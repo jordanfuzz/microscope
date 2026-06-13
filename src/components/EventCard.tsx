@@ -12,10 +12,7 @@ export type EventSummary = {
 export function EventCard({ event }: { event: EventSummary }) {
   const bg = colorHex(event.color);
   return (
-    <li
-      className="event-card card-clickable"
-      style={bg ? ({ "--event-bg": bg, background: "var(--event-bg)" } as React.CSSProperties) : undefined}
-    >
+    <li className="event-card card-clickable" style={bg ? { background: bg } : undefined}>
       <Link href={`/events/${event.id}`} className="card-link">
         <span className="event-row">
           <strong>{event.name}</strong>

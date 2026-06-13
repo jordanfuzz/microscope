@@ -23,7 +23,8 @@ describe("EventCard", () => {
     render(
       <EventCard event={{ id: "e1", name: "First Siege", description: null, date: null, color: "sky" }} />,
     );
-    expect(screen.getByRole("listitem").getAttribute("style")).toContain("#a8d4f5");
+    // jsdom serializes the #a8d4f5 hex to its rgb() form in the style attribute.
+    expect(screen.getByRole("listitem").getAttribute("style")).toContain("rgb(168, 212, 245)");
   });
 
   it("has no inline background when color is null", () => {
