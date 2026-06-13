@@ -11,8 +11,8 @@ const period = {
   description: "A generation of siege.",
   date: "Year 400",
   events: [
-    { id: "e1", name: "First Siege", description: null, date: null },
-    { id: "e2", name: "The Betrayal", description: null, date: null },
+    { id: "e1", name: "First Siege", description: null, date: null, color: null },
+    { id: "e2", name: "The Betrayal", description: null, date: null, color: null },
   ],
 };
 
@@ -78,6 +78,23 @@ describe("PeriodCard", () => {
       name: "Third Siege",
       description: "",
       date: "Year 401",
+      color: "",
+    });
+  });
+
+  it("adds an event with a chosen color", async () => {
+    const onAddEvent = vi.fn().mockResolvedValue(undefined);
+    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} onDelete={vi.fn()} />);
+    await userEvent.click(screen.getByText("The Long War")); // expand
+    await userEvent.click(screen.getByRole("button", { name: "+ Add Event" }));
+    await userEvent.type(screen.getByLabelText("Name"), "Fourth Siege");
+    await userEvent.click(screen.getByRole("radio", { name: "Gold" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onAddEvent).toHaveBeenCalledWith("p1", {
+      name: "Fourth Siege",
+      description: "",
+      date: "",
+      color: "gold",
     });
   });
 
