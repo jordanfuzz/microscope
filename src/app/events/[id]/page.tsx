@@ -34,6 +34,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         name={event.name}
         description={event.description}
         date={event.date}
+        color={event.color}
       />
       {event.scenes.length === 0 ? (
         <p className="muted">No scenes yet.</p>
