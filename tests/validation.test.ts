@@ -1,14 +1,16 @@
 import { describe, it, expect } from "vitest";
-import { toneSchema, requiredName } from "@/lib/validation";
+import { colorSchema, requiredName } from "@/lib/validation";
 
-describe("toneSchema", () => {
-  it("accepts LIGHT, DARK, null", () => {
-    expect(toneSchema.parse("LIGHT")).toBe("LIGHT");
-    expect(toneSchema.parse("DARK")).toBe("DARK");
-    expect(toneSchema.parse(null)).toBeNull();
+describe("colorSchema", () => {
+  it("accepts a valid palette key and null", () => {
+    expect(colorSchema.parse("sky")).toBe("sky");
+    expect(colorSchema.parse(null)).toBeNull();
   });
-  it("rejects other strings", () => {
-    expect(() => toneSchema.parse("GREY")).toThrow();
+  it("treats an empty string as None (null)", () => {
+    expect(colorSchema.parse("")).toBeNull();
+  });
+  it("rejects an unknown color key", () => {
+    expect(() => colorSchema.parse("chartreuse")).toThrow();
   });
 });
 

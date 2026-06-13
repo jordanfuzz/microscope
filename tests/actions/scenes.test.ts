@@ -53,4 +53,11 @@ describe("scene actions", () => {
     await deleteScene(s.id);
     expect(await testPrisma.scene.count()).toBe(0);
   });
+
+  it("creates a scene with a color and updates it", async () => {
+    const s = await createScene({ eventId, title: "A", color: "emerald" });
+    expect(s.color).toBe("emerald");
+    const u = await updateScene(s.id, { color: "violet" });
+    expect(u.color).toBe("violet");
+  });
 });

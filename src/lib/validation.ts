@@ -1,7 +1,11 @@
 import { z } from "zod";
+import { COLOR_KEYS } from "@/lib/colors";
 
-/** Tone is reserved in the schema but not surfaced in the UI yet. */
-export const toneSchema = z.enum(["LIGHT", "DARK"]).nullable();
+/** A palette color key, or null (None). Empty string is coerced to null. */
+export const colorSchema = z.preprocess(
+  (v) => (v === "" ? null : v),
+  z.enum(COLOR_KEYS as [string, ...string[]]).nullable(),
+);
 
 /** A required, trimmed, non-empty name. */
 export const requiredName = z

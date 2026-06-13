@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requiredName, toneSchema } from "@/lib/validation";
+import { requiredName, colorSchema } from "@/lib/validation";
 import { appendPosition, insertPosition } from "@/lib/ordering";
 
 const createSchema = z.object({
@@ -12,13 +12,14 @@ const createSchema = z.object({
   title: requiredName,
   body: z.string().optional().default(""),
   metadata: z.record(z.string(), z.unknown()).optional().default({}),
+  color: colorSchema.optional().default(null),
 });
 
 const updateSchema = z.object({
   title: requiredName.optional(),
   body: z.string().optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
-  tone: toneSchema.optional(),
+  color: colorSchema.optional(),
 });
 
 export async function createScene(input: {
@@ -26,6 +27,7 @@ export async function createScene(input: {
   title: string;
   body?: string;
   metadata?: Record<string, unknown>;
+  color?: string | null;
 }) {
   const data = createSchema.parse(input);
   const max = await prisma.scene.aggregate({
@@ -39,6 +41,7 @@ export async function createScene(input: {
       title: data.title,
       body: data.body,
       metadata: data.metadata as Prisma.InputJsonValue,
+      color: data.color,
       position,
     },
   });
@@ -52,7 +55,7 @@ export async function updateScene(
     title?: string;
     body?: string;
     metadata?: Record<string, unknown>;
-    tone?: "LIGHT" | "DARK" | null;
+    color?: string | null;
   },
 ) {
   const { metadata, ...rest } = updateSchema.parse(input);

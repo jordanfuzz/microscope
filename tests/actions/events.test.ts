@@ -50,4 +50,19 @@ describe("event actions", () => {
     expect(vi.mocked(revalidatePath)).toHaveBeenCalledWith(`/timelines/${timelineId}`);
     expect(vi.mocked(revalidatePath)).toHaveBeenCalledWith(`/events/${a.id}`);
   });
+
+  it("creates an event with a color and defaults to null", async () => {
+    const withColor = await createEvent({ periodId, name: "A", color: "gold" });
+    expect(withColor.color).toBe("gold");
+    const without = await createEvent({ periodId, name: "B" });
+    expect(without.color).toBeNull();
+  });
+
+  it("updates an event's color (and clears it with null)", async () => {
+    const a = await createEvent({ periodId, name: "A", color: "sky" });
+    const u = await updateEvent(a.id, { color: "rose" });
+    expect(u.color).toBe("rose");
+    const cleared = await updateEvent(a.id, { color: null });
+    expect(cleared.color).toBeNull();
+  });
 });
