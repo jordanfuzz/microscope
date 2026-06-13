@@ -102,3 +102,5 @@ a:hover { text-decoration: underline; }
 .btn-danger-ghost { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--danger); border: 1px solid transparent; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
 .btn-danger-ghost:hover { background: #fdecef; }
 .drawer-delete { margin-right: auto; }
+.header-titlebar { display: flex; align-items: baseline; gap: 12px; }
+.header-titlebar > :first-child { flex: 1; }
