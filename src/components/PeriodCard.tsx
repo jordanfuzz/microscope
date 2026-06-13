@@ -46,7 +46,7 @@ export function PeriodCard({
         {period.date && <span className="period-date">{period.date}</span>}
         <span className="period-head-spacer" />
         <button
-          className="btn-ghost period-edit"
+          className="btn-ghost"
           aria-label="Edit period"
           onClick={(e) => {
             e.stopPropagation();
