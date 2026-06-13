@@ -30,6 +30,14 @@ describe("SceneView delete", () => {
     expect(screen.getByRole("button", { name: "Edit script" })).toBeInTheDocument();
   });
 
+  it("hides the edit toggle while editing so Save is the only exit", async () => {
+    setup();
+    await userEvent.click(screen.getByRole("button", { name: "Edit script" }));
+    expect(screen.getByRole("textbox", { name: "Scene body" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Done" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Edit script" })).not.toBeInTheDocument();
+  });
+
   it("deletes after confirm and navigates to the owning event", async () => {
     const onDelete = setup();
     await userEvent.click(screen.getByRole("button", { name: "Delete scene" }));

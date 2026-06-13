@@ -46,9 +46,11 @@ export function SceneView({
           >
             Delete
           </button>
-          <button className="btn-ghost" onClick={() => setEditing((v) => !v)}>
-            {editing ? "Done" : "Edit script"}
-          </button>
+          {!editing && (
+            <button className="btn-ghost" onClick={() => setEditing(true)}>
+              Edit script
+            </button>
+          )}
         </div>
       </div>
 
