@@ -8,10 +8,12 @@ export function EventHeader({
   eventId,
   name,
   description,
+  date,
 }: {
   eventId: string;
   name: string;
   description: string | null;
+  date: string | null;
 }) {
   const router = useRouter();
   return (
@@ -31,6 +33,15 @@ export function EventHeader({
         placeholder="Add a description…"
         onSave={async (next) => {
           await updateEvent(eventId, { description: next });
+          router.refresh();
+        }}
+      />
+      <InlineEditableText
+        ariaLabel="Event date"
+        value={date ?? ""}
+        placeholder="Add a date…"
+        onSave={async (next) => {
+          await updateEvent(eventId, { date: next });
           router.refresh();
         }}
       />

@@ -15,4 +15,9 @@ describe("Breadcrumbs", () => {
     expect(screen.getByRole("link", { name: "World" })).toHaveAttribute("href", "/timelines/1");
     expect(screen.getByText("Event")).toBeInTheDocument();
   });
+
+  it("renders a labeled home link to the timelines list", () => {
+    render(<Breadcrumbs trail={[{ label: "World", href: "/timelines/1" }]} />);
+    expect(screen.getByRole("link", { name: "Timelines" })).toHaveAttribute("href", "/");
+  });
 });

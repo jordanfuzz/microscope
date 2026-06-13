@@ -33,7 +33,11 @@ export function neighborsAfterMove(
 export function SortableRow({ id, children }: { id: string; children: React.ReactNode }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
   return (
-    <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}>
+    <div
+      ref={setNodeRef}
+      className="sortable-row"
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+    >
       <button className="drag-handle" aria-label="Drag to reorder" {...attributes} {...listeners}>
         ⠿
       </button>

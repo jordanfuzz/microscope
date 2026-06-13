@@ -31,11 +31,11 @@ export function TimelineList({
       ) : (
         <ul className="card-grid">
           {timelines.map((t) => (
-            <li key={t.id} className="card">
-              <Link href={`/timelines/${t.id}`}>
+            <li key={t.id} className="card card-clickable">
+              <Link href={`/timelines/${t.id}`} className="card-link">
                 <h3>{t.name}</h3>
+                {t.description && <p className="muted">{t.description}</p>}
               </Link>
-              {t.description && <p className="muted">{t.description}</p>}
             </li>
           ))}
         </ul>

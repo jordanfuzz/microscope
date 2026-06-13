@@ -11,10 +11,11 @@ describe("TimelineList", () => {
     { id: "2", name: "Deeps", description: null },
   ];
 
-  it("lists timelines as links to their pages", () => {
+  it("makes the whole card a link to its page, including the description", () => {
     render(<TimelineList timelines={timelines} onCreate={vi.fn()} />);
-    expect(screen.getByRole("link", { name: /Aether/ })).toHaveAttribute("href", "/timelines/1");
-    expect(screen.getByText("A floating world")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: /Aether/ });
+    expect(link).toHaveAttribute("href", "/timelines/1");
+    expect(link).toHaveTextContent("A floating world");
   });
 
   it("opens the create drawer and submits a new timeline", async () => {

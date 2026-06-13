@@ -4,7 +4,7 @@ import type { Crumb } from "@/lib/breadcrumbs";
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs">
-      <Link href="/">🔬</Link>
+      <Link href="/">Timelines</Link>
       {trail.map((crumb, i) => (
         <span key={crumb.href}>
           <span className="sep">›</span>

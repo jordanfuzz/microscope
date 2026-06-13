@@ -25,7 +25,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   return (
     <div>
       <Breadcrumbs trail={trail} />
-      <EventHeader eventId={id} name={event.name} description={event.description} />
+      <EventHeader eventId={id} name={event.name} description={event.description} date={event.date} />
       {event.scenes.length === 0 ? (
         <p className="muted">No scenes yet.</p>
       ) : (

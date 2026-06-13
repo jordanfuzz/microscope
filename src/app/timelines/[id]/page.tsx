@@ -20,17 +20,20 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
   });
   if (!timeline) notFound();
 
-  async function onAddPeriod(input: { name: string; description: string }) {
+  async function onAddPeriod(input: { name: string; description: string; date: string }) {
     "use server";
-    await createPeriod({ timelineId: id, name: input.name, description: input.description });
+    await createPeriod({ timelineId: id, name: input.name, description: input.description, date: input.date });
   }
-  async function onUpdatePeriod(periodId: string, input: { name?: string; description?: string }) {
+  async function onUpdatePeriod(
+    periodId: string,
+    input: { name?: string; description?: string; date?: string },
+  ) {
     "use server";
     await updatePeriod(periodId, input);
   }
-  async function onAddEvent(periodId: string, input: { name: string; description: string }) {
+  async function onAddEvent(periodId: string, input: { name: string; description: string; date: string }) {
     "use server";
-    await createEvent({ periodId, name: input.name, description: input.description });
+    await createEvent({ periodId, name: input.name, description: input.description, date: input.date });
   }
   async function onMovePeriod(
     periodId: string,
@@ -44,6 +47,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
     <div>
       <Breadcrumbs trail={[{ label: timeline.name, href: `/timelines/${id}` }]} />
       <TimelineHeader timelineId={id} name={timeline.name} description={timeline.description} />
+      <hr className="section-divider" aria-hidden="true" />
       <PeriodListClient
         periods={timeline.periods.map((p) => ({
           id: p.id,
