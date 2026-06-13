@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requiredName, optionalText, toneSchema } from "@/lib/validation";
+import { requiredName, optionalText } from "@/lib/validation";
 import { appendPosition, insertPosition } from "@/lib/ordering";
 
 const createSchema = z.object({
@@ -17,7 +17,6 @@ const updateSchema = z.object({
   name: requiredName.optional(),
   description: optionalText.optional(),
   date: optionalText.optional(),
-  tone: toneSchema.optional(),
 });
 
 async function nextPosition(timelineId: string): Promise<number> {
@@ -43,7 +42,7 @@ export async function createPeriod(input: {
 
 export async function updatePeriod(
   id: string,
-  input: { name?: string; description?: string; date?: string; tone?: "LIGHT" | "DARK" | null },
+  input: { name?: string; description?: string; date?: string },
 ) {
   const data = updateSchema.parse(input);
   const period = await prisma.period.update({ where: { id }, data });

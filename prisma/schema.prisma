@@ -24,7 +24,6 @@ model Period {
   description String?
   date        String?
   position    Float
-  tone        String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   events      Event[]
@@ -40,7 +39,7 @@ model Event {
   description String?
   date        String?
   position    Float
-  tone        String?
+  color       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   scenes      Scene[]
@@ -56,7 +55,7 @@ model Scene {
   body      String   @default("")
   position  Float
   metadata  Json
-  tone      String?
+  color     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

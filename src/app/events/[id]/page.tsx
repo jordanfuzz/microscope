@@ -12,7 +12,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const event = await prisma.event.findUnique({
     where: { id },
     include: {
-      scenes: { orderBy: { position: "asc" }, select: { id: true, title: true } },
+      scenes: { orderBy: { position: "asc" }, select: { id: true, title: true, color: true } },
       period: { select: { timelineId: true } },
     },
   });
@@ -20,9 +20,9 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
   const trail = await breadcrumbsForEvent(id);
 
-  async function onAddScene(input: { title: string }) {
+  async function onAddScene(input: { title: string; color: string }) {
     "use server";
-    await createScene({ eventId: id, title: input.title });
+    await createScene({ eventId: id, title: input.title, color: input.color });
   }
 
   return (
@@ -34,6 +34,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         name={event.name}
         description={event.description}
         date={event.date}
+        color={event.color}
       />
       {event.scenes.length === 0 ? (
         <p className="muted">No scenes yet.</p>

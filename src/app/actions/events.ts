@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requiredName, optionalText, toneSchema } from "@/lib/validation";
+import { requiredName, optionalText, colorSchema } from "@/lib/validation";
 import { appendPosition, insertPosition } from "@/lib/ordering";
 
 const createSchema = z.object({
@@ -11,13 +11,14 @@ const createSchema = z.object({
   name: requiredName,
   description: optionalText.optional().default(null),
   date: optionalText.optional().default(null),
+  color: colorSchema.optional().default(null),
 });
 
 const updateSchema = z.object({
   name: requiredName.optional(),
   description: optionalText.optional(),
   date: optionalText.optional(),
-  tone: toneSchema.optional(),
+  color: colorSchema.optional(),
 });
 
 /** Resolve the owning timeline id so we can revalidate the timeline page. */
@@ -34,6 +35,7 @@ export async function createEvent(input: {
   name: string;
   description?: string;
   date?: string;
+  color?: string | null;
 }) {
   const data = createSchema.parse(input);
   const max = await prisma.event.aggregate({
@@ -49,7 +51,7 @@ export async function createEvent(input: {
 
 export async function updateEvent(
   id: string,
-  input: { name?: string; description?: string; date?: string; tone?: "LIGHT" | "DARK" | null },
+  input: { name?: string; description?: string; date?: string; color?: string | null },
 ) {
   const data = updateSchema.parse(input);
   const event = await prisma.event.update({ where: { id }, data });

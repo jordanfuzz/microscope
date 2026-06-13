@@ -31,9 +31,18 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
     "use server";
     await updatePeriod(periodId, input);
   }
-  async function onAddEvent(periodId: string, input: { name: string; description: string; date: string }) {
+  async function onAddEvent(
+    periodId: string,
+    input: { name: string; description: string; date: string; color: string },
+  ) {
     "use server";
-    await createEvent({ periodId, name: input.name, description: input.description, date: input.date });
+    await createEvent({
+      periodId,
+      name: input.name,
+      description: input.description,
+      date: input.date,
+      color: input.color,
+    });
   }
   async function onMovePeriod(
     periodId: string,
@@ -58,7 +67,13 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
           name: p.name,
           description: p.description,
           date: p.date,
-          events: p.events.map((e) => ({ id: e.id, name: e.name, description: e.description, date: e.date })),
+          events: p.events.map((e) => ({
+            id: e.id,
+            name: e.name,
+            description: e.description,
+            date: e.date,
+            color: e.color,
+          })),
         }))}
         onUpdate={onUpdatePeriod}
         onAddEvent={onAddEvent}

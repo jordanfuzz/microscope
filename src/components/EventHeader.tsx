@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { InlineEditableText } from "./InlineEditableText";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { ColorPicker } from "./ColorPicker";
 import { updateEvent, deleteEvent } from "@/app/actions/events";
 
 export function EventHeader({
@@ -12,12 +13,14 @@ export function EventHeader({
   name,
   description,
   date,
+  color,
 }: {
   eventId: string;
   timelineId: string;
   name: string;
   description: string | null;
   date: string | null;
+  color: string | null;
 }) {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
@@ -31,6 +34,13 @@ export function EventHeader({
           value={name}
           onSave={async (next) => {
             await updateEvent(eventId, { name: next });
+            router.refresh();
+          }}
+        />
+        <ColorPicker
+          value={color}
+          onChange={async (next) => {
+            await updateEvent(eventId, { color: next });
             router.refresh();
           }}
         />

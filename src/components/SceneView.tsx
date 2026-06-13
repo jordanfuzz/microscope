@@ -7,18 +7,21 @@ import remarkGfm from "remark-gfm";
 import { InlineEditableText } from "./InlineEditableText";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { ColorPicker } from "./ColorPicker";
 
 export function SceneView({
   scene,
   eventId,
   onSaveTitle,
   onSaveBody,
+  onSaveColor,
   onDelete,
 }: {
-  scene: { id: string; title: string; body: string };
+  scene: { id: string; title: string; body: string; color: string | null };
   eventId: string;
   onSaveTitle: (title: string) => Promise<void>;
   onSaveBody: (body: string) => Promise<void>;
+  onSaveColor: (color: string | null) => Promise<void>;
   onDelete: () => Promise<void>;
 }) {
   const [editing, setEditing] = useState(false);
@@ -38,6 +41,13 @@ export function SceneView({
           }}
         />
         <div className="scene-actions">
+          <ColorPicker
+            value={scene.color}
+            onChange={async (next) => {
+              await onSaveColor(next);
+              router.refresh();
+            }}
+          />
           <button
             type="button"
             className="btn-danger-ghost"

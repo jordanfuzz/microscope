@@ -13,7 +13,10 @@ export function PeriodListClient({
 }: {
   periods: PeriodWithEvents[];
   onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
-  onAddEvent: (periodId: string, input: { name: string; description: string; date: string }) => Promise<void>;
+  onAddEvent: (
+    periodId: string,
+    input: { name: string; description: string; date: string; color: string },
+  ) => Promise<void>;
   onMove: (id: string, neighbors: { beforeId: string | null; afterId: string | null }) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }) {

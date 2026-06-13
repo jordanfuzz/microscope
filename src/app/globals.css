@@ -105,3 +105,19 @@ a:hover { text-decoration: underline; }
 .header-titlebar { display: flex; align-items: baseline; gap: 12px; }
 .scene-actions { display: flex; align-items: center; gap: 8px; }
 .header-titlebar > :first-child { flex: 1; }
+
+/* Color picker */
+.color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.color-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; padding: 4px 2px; border-radius: 8px; cursor: pointer; color: inherit; }
+.color-cell:hover { background: var(--accent-soft); }
+.color-dot { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(0,0,0,.10); display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.color-dot-none { background: var(--surface); color: var(--muted); font-size: 14px; }
+.color-cell.sel .color-dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.color-name { font-size: 10px; color: var(--muted); }
+
+.color-anchor { position: relative; display: inline-block; }
+.color-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 13px; cursor: pointer; color: var(--text); }
+.color-btn:hover { border-color: var(--accent); }
+.color-btn .color-dot { width: 16px; height: 16px; border-radius: 5px; }
+.color-caret { color: var(--muted); font-size: 11px; }
+.color-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 40; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 215px; box-shadow: 0 10px 28px rgba(0,0,0,.14); }

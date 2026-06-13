@@ -22,7 +22,10 @@ export function PeriodCard({
 }: {
   period: PeriodWithEvents;
   onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
-  onAddEvent: (periodId: string, input: { name: string; description: string; date: string }) => Promise<void>;
+  onAddEvent: (
+    periodId: string,
+    input: { name: string; description: string; date: string; color: string },
+  ) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -103,9 +106,10 @@ export function PeriodCard({
             { name: "name", label: "Name", value: "" },
             { name: "description", label: "Description", value: "", multiline: true },
             { name: "date", label: "Date", value: "", placeholder: "e.g. Spring" },
+            { name: "color", label: "Color", value: "", type: "color" },
           ]}
           onSubmit={async (v) => {
-            await onAddEvent(period.id, { name: v.name, description: v.description, date: v.date });
+            await onAddEvent(period.id, { name: v.name, description: v.description, date: v.date, color: v.color });
             setAdding(false);
             router.refresh();
           }}
