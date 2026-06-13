@@ -11,4 +11,11 @@ describe("EventCard", () => {
     expect(link).toHaveAttribute("href", "/events/e1");
     expect(link).toHaveTextContent("A long siege.");
   });
+
+  it("shows the event date when present", () => {
+    render(
+      <EventCard event={{ id: "e1", name: "First Siege", description: null, date: "Year 400" }} />,
+    );
+    expect(screen.getByText("Year 400")).toBeInTheDocument();
+  });
 });
