@@ -44,7 +44,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
     <div>
       <Breadcrumbs trail={[{ label: timeline.name, href: `/timelines/${id}` }]} />
       <TimelineHeader timelineId={id} name={timeline.name} description={timeline.description} />
-      <hr className="section-divider" />
+      <hr className="section-divider" aria-hidden="true" />
       <PeriodListClient
         periods={timeline.periods.map((p) => ({
           id: p.id,
