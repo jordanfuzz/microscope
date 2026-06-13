@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { createPeriod, updatePeriod, movePeriod } from "@/app/actions/periods";
+import { createPeriod, updatePeriod, movePeriod, deletePeriod } from "@/app/actions/periods";
 import { createEvent } from "@/app/actions/events";
 import { TimelineHeader } from "@/components/TimelineHeader";
 import { AddPeriodButton } from "@/components/AddPeriodButton";
@@ -42,6 +42,10 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
     "use server";
     await movePeriod(periodId, neighbors);
   }
+  async function onDeletePeriod(periodId: string) {
+    "use server";
+    await deletePeriod(periodId);
+  }
 
   return (
     <div>
@@ -59,6 +63,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
         onUpdate={onUpdatePeriod}
         onAddEvent={onAddEvent}
         onMove={onMovePeriod}
+        onDelete={onDeletePeriod}
       />
       <AddPeriodButton onAddPeriod={onAddPeriod} />
     </div>
