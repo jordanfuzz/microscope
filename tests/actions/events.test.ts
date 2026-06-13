@@ -3,18 +3,21 @@ import { beforeEach, describe, it, expect, vi } from "vitest";
 process.env.DATABASE_URL = "file:./test.db";
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
+import { revalidatePath } from "next/cache";
 import { resetDb, testPrisma } from "../helpers/db";
 import { createTimeline } from "@/app/actions/timelines";
 import { createPeriod } from "@/app/actions/periods";
 import { createEvent, updateEvent, deleteEvent, moveEvent } from "@/app/actions/events";
 
 let periodId: string;
+let timelineId: string;
 
 beforeEach(async () => {
   await resetDb();
   const t = await createTimeline({ name: "T" });
   const p = await createPeriod({ timelineId: t.id, name: "P" });
   periodId = p.id;
+  timelineId = t.id;
 });
 
 describe("event actions", () => {
@@ -38,5 +41,12 @@ describe("event actions", () => {
     expect(u.name).toBe("A2");
     await deleteEvent(a.id);
     expect(await testPrisma.event.count()).toBe(0);
+  });
+
+  it("revalidates the owning timeline page when an event is deleted", async () => {
+    const a = await createEvent({ periodId, name: "A" });
+    vi.mocked(revalidatePath).mockClear();
+    await deleteEvent(a.id);
+    expect(vi.mocked(revalidatePath)).toHaveBeenCalledWith(`/timelines/${timelineId}`);
   });
 });
