@@ -20,9 +20,9 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
   });
   if (!timeline) notFound();
 
-  async function onAddPeriod(input: { name: string; description: string }) {
+  async function onAddPeriod(input: { name: string; description: string; date: string }) {
     "use server";
-    await createPeriod({ timelineId: id, name: input.name, description: input.description });
+    await createPeriod({ timelineId: id, name: input.name, description: input.description, date: input.date });
   }
   async function onUpdatePeriod(
     periodId: string,
