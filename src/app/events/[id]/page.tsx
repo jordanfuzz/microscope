@@ -12,7 +12,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const event = await prisma.event.findUnique({
     where: { id },
     include: {
-      scenes: { orderBy: { position: "asc" }, select: { id: true, title: true } },
+      scenes: { orderBy: { position: "asc" }, select: { id: true, title: true, color: true } },
       period: { select: { timelineId: true } },
     },
   });
