@@ -20,9 +20,9 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
   const trail = await breadcrumbsForEvent(id);
 
-  async function onAddScene(input: { title: string }) {
+  async function onAddScene(input: { title: string; color: string }) {
     "use server";
-    await createScene({ eventId: id, title: input.title });
+    await createScene({ eventId: id, title: input.title, color: input.color });
   }
 
   return (
