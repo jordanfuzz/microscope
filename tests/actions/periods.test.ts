@@ -6,6 +6,8 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 import { resetDb, testPrisma } from "../helpers/db";
 import { createTimeline } from "@/app/actions/timelines";
 import { createPeriod, updatePeriod, deletePeriod, movePeriod } from "@/app/actions/periods";
+import { createEvent } from "@/app/actions/events";
+import { createScene } from "@/app/actions/scenes";
 
 let timelineId: string;
 
@@ -41,5 +43,17 @@ describe("period actions", () => {
     const a = await createPeriod({ timelineId, name: "A" });
     await deletePeriod(a.id);
     expect(await testPrisma.period.count()).toBe(0);
+  });
+
+  it("cascades deletion to descendant events and scenes", async () => {
+    const period = await createPeriod({ timelineId, name: "P" });
+    const event = await createEvent({ periodId: period.id, name: "E" });
+    await createScene({ eventId: event.id, title: "S" });
+
+    await deletePeriod(period.id);
+
+    expect(await testPrisma.period.count()).toBe(0);
+    expect(await testPrisma.event.count()).toBe(0);
+    expect(await testPrisma.scene.count()).toBe(0);
   });
 });
