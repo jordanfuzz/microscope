@@ -58,7 +58,13 @@ export default async function TimelinePage({ params }: { params: Promise<{ id: s
           name: p.name,
           description: p.description,
           date: p.date,
-          events: p.events.map((e) => ({ id: e.id, name: e.name, description: e.description, date: e.date })),
+          events: p.events.map((e) => ({
+            id: e.id,
+            name: e.name,
+            description: e.description,
+            date: e.date,
+            color: e.color,
+          })),
         }))}
         onUpdate={onUpdatePeriod}
         onAddEvent={onAddEvent}
