@@ -28,7 +28,7 @@ a:hover { text-decoration: underline; }
 
 .page { max-width: 920px; margin: 0 auto; padding: 24px; }
 
-.breadcrumbs { display: flex; gap: 8px; align-items: center; color: var(--muted); margin-bottom: 16px; font-size: 14px; }
+.breadcrumbs { display: flex; gap: 8px; align-items: center; color: var(--muted); margin-bottom: 16px; font-size: 15px; }
 .breadcrumbs .sep { margin: 0 4px; color: var(--border); }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
