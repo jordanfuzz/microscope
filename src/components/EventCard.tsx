@@ -9,12 +9,14 @@ export type EventSummary = {
 
 export function EventCard({ event }: { event: EventSummary }) {
   return (
-    <li className="event-card">
-      <Link href={`/events/${event.id}`}>
-        <strong>{event.name}</strong>
+    <li className="event-card card-clickable">
+      <Link href={`/events/${event.id}`} className="card-link">
+        <span className="event-row">
+          <strong>{event.name}</strong>
+          {event.date && <span className="event-date">{event.date}</span>}
+        </span>
+        {event.description && <p className="event-desc muted">{event.description}</p>}
       </Link>
-      {event.date && <span className="event-date">{event.date}</span>}
-      {event.description && <p className="muted">{event.description}</p>}
     </li>
   );
 }
