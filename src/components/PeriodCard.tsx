@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EventCard, type EventSummary } from "./EventCard";
-import { InlineEditableText } from "./InlineEditableText";
 import { EditDrawer } from "./EditDrawer";
 
 export type PeriodWithEvents = {
@@ -20,50 +19,37 @@ export function PeriodCard({
   onAddEvent,
 }: {
   period: PeriodWithEvents;
-  onUpdate: (id: string, input: { name?: string; description?: string }) => Promise<void>;
-  onAddEvent: (periodId: string, input: { name: string; description: string }) => Promise<void>;
+  onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
+  onAddEvent: (periodId: string, input: { name: string; description: string; date: string }) => Promise<void>;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
   const router = useRouter();
 
   return (
-    <li className="card period-card">
+    <li className="card period-card card-clickable" onClick={() => setExpanded((v) => !v)}>
       <div className="period-head">
+        <span className="period-chevron" aria-hidden="true">{expanded ? "▾" : "▸"}</span>
+        <h2 className="period-title">{period.name}</h2>
+        {period.date && <span className="period-date">{period.date}</span>}
+        <span className="period-head-spacer" />
         <button
-          className="expander"
-          aria-label={expanded ? "Collapse period" : "Expand period"}
-          aria-expanded={expanded}
-          onClick={() => setExpanded((v) => !v)}
+          className="btn-ghost period-edit"
+          aria-label="Edit period"
+          onClick={(e) => {
+            e.stopPropagation();
+            setEditing(true);
+          }}
         >
-          {expanded ? "▾" : "▸"}
+          ✎ Edit
         </button>
-        <div className="period-title">
-          <InlineEditableText
-            as="h2"
-            ariaLabel="Period name"
-            value={period.name}
-            onSave={async (name) => {
-              await onUpdate(period.id, { name });
-              router.refresh();
-            }}
-          />
-          {period.date && <span className="muted period-date">{period.date}</span>}
-        </div>
       </div>
 
-      <InlineEditableText
-        ariaLabel="Period description"
-        value={period.description ?? ""}
-        placeholder="Add a description…"
-        onSave={async (description) => {
-          await onUpdate(period.id, { description });
-          router.refresh();
-        }}
-      />
+      {period.description && <p className="period-desc muted">{period.description}</p>}
 
       {expanded && (
-        <div className="period-events">
+        <div className="period-events" onClick={(e) => e.stopPropagation()}>
           <ul className="event-list">
             {period.events.map((e) => (
               <EventCard key={e.id} event={e} />
@@ -75,20 +61,40 @@ export function PeriodCard({
         </div>
       )}
 
-      <EditDrawer
-        open={adding}
-        title="New Event"
-        fields={[
-          { name: "name", label: "Name", value: "" },
-          { name: "description", label: "Description", value: "", multiline: true },
-        ]}
-        onSubmit={async (v) => {
-          await onAddEvent(period.id, { name: v.name, description: v.description });
-          setAdding(false);
-          router.refresh();
-        }}
-        onClose={() => setAdding(false)}
-      />
+      {/* Drawers are visually outside the card; stop clicks from toggling expand. */}
+      <div onClick={(e) => e.stopPropagation()}>
+        <EditDrawer
+          open={editing}
+          title="Edit Period"
+          fields={[
+            { name: "name", label: "Name", value: period.name },
+            { name: "description", label: "Description", value: period.description ?? "", multiline: true },
+            { name: "date", label: "Date", value: period.date ?? "", placeholder: "e.g. 1242 IC" },
+          ]}
+          onSubmit={async (v) => {
+            await onUpdate(period.id, { name: v.name, description: v.description, date: v.date });
+            setEditing(false);
+            router.refresh();
+          }}
+          onClose={() => setEditing(false)}
+        />
+
+        <EditDrawer
+          open={adding}
+          title="New Event"
+          fields={[
+            { name: "name", label: "Name", value: "" },
+            { name: "description", label: "Description", value: "", multiline: true },
+            { name: "date", label: "Date", value: "", placeholder: "e.g. Spring" },
+          ]}
+          onSubmit={async (v) => {
+            await onAddEvent(period.id, { name: v.name, description: v.description, date: v.date });
+            setAdding(false);
+            router.refresh();
+          }}
+          onClose={() => setAdding(false)}
+        />
+      </div>
     </li>
   );
 }

@@ -22,16 +22,57 @@ const actions = {
 };
 
 describe("PeriodCard", () => {
-  it("shows the period name and hides events until expanded", () => {
+  it("shows the period name and date, and hides events until expanded", () => {
     render(<PeriodCard period={period} {...actions} />);
     expect(screen.getByText("The Long War")).toBeInTheDocument();
+    expect(screen.getByText("Year 400")).toBeInTheDocument();
     expect(screen.queryByText("First Siege")).not.toBeInTheDocument();
   });
 
-  it("reveals events inline when expanded", async () => {
+  it("expands to reveal events when the card body is clicked", async () => {
     render(<PeriodCard period={period} {...actions} />);
-    await userEvent.click(screen.getByRole("button", { name: /expand/i }));
+    await userEvent.click(screen.getByText("The Long War"));
     expect(screen.getByRole("link", { name: /First Siege/ })).toHaveAttribute("href", "/events/e1");
-    expect(screen.getByText("The Betrayal")).toBeInTheDocument();
+  });
+
+  it("stays expanded when a nested event is clicked", async () => {
+    render(<PeriodCard period={period} {...actions} />);
+    await userEvent.click(screen.getByText("The Long War")); // expand
+    await userEvent.click(screen.getByRole("link", { name: /First Siege/ }));
+    expect(screen.getByRole("link", { name: /The Betrayal/ })).toBeInTheDocument();
+  });
+
+  it("opens the edit drawer with current values and saves name/description/date", async () => {
+    const onUpdate = vi.fn().mockResolvedValue(undefined);
+    render(<PeriodCard period={period} onUpdate={onUpdate} onAddEvent={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit period" }));
+    expect(screen.getByLabelText("Date")).toHaveValue("Year 400");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onUpdate).toHaveBeenCalledWith("p1", {
+      name: "The Long War",
+      description: "A generation of siege.",
+      date: "Year 400",
+    });
+  });
+
+  it("does not expand the card when the edit button is clicked", async () => {
+    render(<PeriodCard period={period} {...actions} />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit period" }));
+    expect(screen.queryByText("First Siege")).not.toBeInTheDocument();
+  });
+
+  it("adds an event with a date through the add-event drawer", async () => {
+    const onAddEvent = vi.fn().mockResolvedValue(undefined);
+    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} />);
+    await userEvent.click(screen.getByText("The Long War")); // expand
+    await userEvent.click(screen.getByRole("button", { name: "+ Add Event" }));
+    await userEvent.type(screen.getByLabelText("Name"), "Third Siege");
+    await userEvent.type(screen.getByLabelText("Date"), "Year 401");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onAddEvent).toHaveBeenCalledWith("p1", {
+      name: "Third Siege",
+      description: "",
+      date: "Year 401",
+    });
   });
 });

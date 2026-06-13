@@ -11,8 +11,8 @@ export function PeriodListClient({
   onMove,
 }: {
   periods: PeriodWithEvents[];
-  onUpdate: (id: string, input: { name?: string; description?: string }) => Promise<void>;
-  onAddEvent: (periodId: string, input: { name: string; description: string }) => Promise<void>;
+  onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
+  onAddEvent: (periodId: string, input: { name: string; description: string; date: string }) => Promise<void>;
   onMove: (id: string, neighbors: { beforeId: string | null; afterId: string | null }) => Promise<void>;
 }) {
   const router = useRouter();

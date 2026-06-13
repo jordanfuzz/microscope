@@ -63,10 +63,12 @@ a:hover { text-decoration: underline; }
 .section-divider { border: 0; border-top: 1px solid var(--border); margin: 0 0 20px; }
 .period-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 12px; }
 .period-card { display: flex; flex-direction: column; gap: 8px; }
-.period-head { display: flex; align-items: flex-start; gap: 8px; }
-.expander { background: none; border: 0; font-size: 16px; cursor: pointer; color: var(--muted); }
-.period-title { display: flex; align-items: baseline; gap: 10px; }
-.period-title h2 { margin: 0; font-size: 18px; }
+.period-head { display: flex; align-items: center; gap: 10px; }
+.period-chevron { color: var(--muted); font-size: 13px; }
+.period-title { margin: 0; font-size: 18px; }
+.period-head-spacer { flex: 1; }
+.period-date { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
+.period-desc { margin: 6px 0 0; font-size: 14px; }
 .period-events { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
 .event-list { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
 .event-card { padding: 8px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
