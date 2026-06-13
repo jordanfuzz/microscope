@@ -59,6 +59,7 @@ a:hover { text-decoration: underline; }
 .card h3 { margin: 0 0 6px; }
 
 .timeline-header { margin-bottom: 20px; }
+.section-divider { border: 0; border-top: 1px solid var(--border); margin: 0 0 20px; }
 .period-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 12px; }
 .period-card { display: flex; flex-direction: column; gap: 8px; }
 .period-head { display: flex; align-items: flex-start; gap: 8px; }
