@@ -101,3 +101,4 @@ a:hover { text-decoration: underline; }
 .btn-danger:disabled, .btn-ghost:disabled { opacity: .6; cursor: default; }
 .btn-danger-ghost { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--danger); border: 1px solid transparent; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
 .btn-danger-ghost:hover { background: #fdecef; }
+.drawer-delete { margin-right: auto; }
