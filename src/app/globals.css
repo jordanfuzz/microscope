@@ -90,3 +90,14 @@ a:hover { text-decoration: underline; }
 .md-tabs button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .md-textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
 .md-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.32); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 24px; }
+.modal { width: min(420px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+.modal-title { margin: 0; font-size: 18px; }
+.modal-message { margin: 0; color: var(--muted); line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.btn-danger { display: inline-flex; align-items: center; gap: 6px; background: var(--danger); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+.btn-danger:hover { filter: brightness(1.05); }
+.btn-danger:disabled, .btn-ghost:disabled { opacity: .6; cursor: default; }
+.btn-danger-ghost { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--danger); border: 1px solid transparent; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+.btn-danger-ghost:hover { background: #fdecef; }
