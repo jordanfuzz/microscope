@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { ColorSwatchGrid } from "./ColorSwatchGrid";
 
 export type DrawerField = {
   name: string;
@@ -8,6 +9,7 @@ export type DrawerField = {
   value: string;
   multiline?: boolean;
   placeholder?: string;
+  type?: "text" | "color";
 };
 
 type EditDrawerProps = {
@@ -54,7 +56,12 @@ function EditDrawerInner({
         {fields.map((f) => (
           <label key={f.name} className="drawer-field">
             <span className="label">{f.label}</span>
-            {f.multiline ? (
+            {f.type === "color" ? (
+              <ColorSwatchGrid
+                value={values[f.name] || null}
+                onChange={(next) => setValues({ ...values, [f.name]: next ?? "" })}
+              />
+            ) : f.multiline ? (
               <textarea
                 rows={4}
                 placeholder={f.placeholder}

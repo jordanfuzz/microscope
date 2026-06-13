@@ -78,6 +78,26 @@ describe("EditDrawer", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it("renders a color field and submits the chosen key", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    render(
+      <EditDrawer
+        open
+        title="New Event"
+        fields={[
+          { name: "name", label: "Name", value: "" },
+          { name: "color", label: "Color", value: "", type: "color" },
+        ]}
+        onSubmit={onSubmit}
+        onClose={vi.fn()}
+      />,
+    );
+    await userEvent.type(screen.getByLabelText("Name"), "The Founding");
+    await userEvent.click(screen.getByRole("radio", { name: "Gold" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).toHaveBeenCalledWith({ name: "The Founding", color: "gold" });
+  });
+
   it("resets fields to their defaults each time it reopens", async () => {
     function Harness() {
       const [open, setOpen] = useState(true);
