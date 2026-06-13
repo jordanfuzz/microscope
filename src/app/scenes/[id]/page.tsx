@@ -20,6 +20,10 @@ export default async function ScenePage({ params }: { params: Promise<{ id: stri
     "use server";
     await updateScene(id, { body });
   }
+  async function onSaveColor(color: string | null) {
+    "use server";
+    await updateScene(id, { color });
+  }
   async function onDelete() {
     "use server";
     await deleteScene(id);
@@ -29,10 +33,11 @@ export default async function ScenePage({ params }: { params: Promise<{ id: stri
     <div>
       <Breadcrumbs trail={trail} />
       <SceneView
-        scene={{ id: scene.id, title: scene.title, body: scene.body }}
+        scene={{ id: scene.id, title: scene.title, body: scene.body, color: scene.color }}
         eventId={scene.eventId}
         onSaveTitle={onSaveTitle}
         onSaveBody={onSaveBody}
+        onSaveColor={onSaveColor}
         onDelete={onDelete}
       />
     </div>
