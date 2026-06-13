@@ -48,5 +48,6 @@ describe("event actions", () => {
     vi.mocked(revalidatePath).mockClear();
     await deleteEvent(a.id);
     expect(vi.mocked(revalidatePath)).toHaveBeenCalledWith(`/timelines/${timelineId}`);
+    expect(vi.mocked(revalidatePath)).toHaveBeenCalledWith(`/events/${a.id}`);
   });
 });
