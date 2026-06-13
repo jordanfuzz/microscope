@@ -51,7 +51,7 @@ export function TimelineHeader({
       <ConfirmDialog
         open={confirming}
         title="Delete timeline?"
-        message={`Delete “${name}”? This permanently deletes the timeline and everything inside it. This can’t be undone.`}
+        message={`Delete "${name}"? This permanently deletes the timeline and everything inside it. This can't be undone.`}
         onConfirm={async () => {
           await deleteTimeline(timelineId);
           router.push("/");
