@@ -40,6 +40,44 @@ describe("EditDrawer", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("renders a delete button only when onDelete is provided", () => {
+    const { rerender } = render(
+      <EditDrawer open title="Edit" fields={[]} onSubmit={vi.fn()} onClose={vi.fn()} />,
+    );
+    expect(screen.queryByRole("button", { name: "Delete period" })).not.toBeInTheDocument();
+    rerender(
+      <EditDrawer
+        open
+        title="Edit"
+        fields={[]}
+        onSubmit={vi.fn()}
+        onClose={vi.fn()}
+        onDelete={vi.fn()}
+        deleteLabel="Delete period"
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Delete period" })).toBeInTheDocument();
+  });
+
+  it("calls onDelete (without submitting) when the delete button is clicked", async () => {
+    const onDelete = vi.fn();
+    const onSubmit = vi.fn();
+    render(
+      <EditDrawer
+        open
+        title="Edit"
+        fields={[{ name: "name", label: "Name", value: "x" }]}
+        onSubmit={onSubmit}
+        onClose={vi.fn()}
+        onDelete={onDelete}
+        deleteLabel="Delete period"
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Delete period" }));
+    expect(onDelete).toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("resets fields to their defaults each time it reopens", async () => {
     function Harness() {
       const [open, setOpen] = useState(true);

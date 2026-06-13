@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { breadcrumbsForScene } from "@/lib/breadcrumbs";
 import { SceneView } from "@/components/SceneView";
-import { updateScene } from "@/app/actions/scenes";
+import { updateScene, deleteScene } from "@/app/actions/scenes";
 
 export default async function ScenePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -20,14 +20,20 @@ export default async function ScenePage({ params }: { params: Promise<{ id: stri
     "use server";
     await updateScene(id, { body });
   }
+  async function onDelete() {
+    "use server";
+    await deleteScene(id);
+  }
 
   return (
     <div>
       <Breadcrumbs trail={trail} />
       <SceneView
         scene={{ id: scene.id, title: scene.title, body: scene.body }}
+        eventId={scene.eventId}
         onSaveTitle={onSaveTitle}
         onSaveBody={onSaveBody}
+        onDelete={onDelete}
       />
     </div>
   );

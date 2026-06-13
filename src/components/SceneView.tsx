@@ -6,17 +6,23 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { InlineEditableText } from "./InlineEditableText";
 import { MarkdownEditor } from "./MarkdownEditor";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export function SceneView({
   scene,
+  eventId,
   onSaveTitle,
   onSaveBody,
+  onDelete,
 }: {
   scene: { id: string; title: string; body: string };
+  eventId: string;
   onSaveTitle: (title: string) => Promise<void>;
   onSaveBody: (body: string) => Promise<void>;
+  onDelete: () => Promise<void>;
 }) {
   const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const router = useRouter();
 
   return (
@@ -31,9 +37,19 @@ export function SceneView({
             router.refresh();
           }}
         />
-        <button className="btn-ghost" onClick={() => setEditing((v) => !v)}>
-          {editing ? "Done" : "Edit script"}
-        </button>
+        <div className="scene-actions">
+          <button
+            type="button"
+            className="btn-danger-ghost"
+            aria-label="Delete scene"
+            onClick={() => setConfirming(true)}
+          >
+            Delete
+          </button>
+          <button className="btn-ghost" onClick={() => setEditing((v) => !v)}>
+            {editing ? "Done" : "Edit script"}
+          </button>
+        </div>
       </div>
 
       {editing ? (
@@ -54,6 +70,17 @@ export function SceneView({
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirming}
+        title="Delete scene?"
+        message="Delete this scene? This can't be undone."
+        onConfirm={async () => {
+          await onDelete();
+          router.push(`/events/${eventId}`);
+        }}
+        onCancel={() => setConfirming(false)}
+      />
     </article>
   );
 }

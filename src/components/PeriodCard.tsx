@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EventCard, type EventSummary } from "./EventCard";
 import { EditDrawer } from "./EditDrawer";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export type PeriodWithEvents = {
   id: string;
@@ -17,14 +18,17 @@ export function PeriodCard({
   period,
   onUpdate,
   onAddEvent,
+  onDelete,
 }: {
   period: PeriodWithEvents;
   onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
   onAddEvent: (periodId: string, input: { name: string; description: string; date: string }) => Promise<void>;
+  onDelete: (id: string) => Promise<void>;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const router = useRouter();
 
   return (
@@ -88,6 +92,8 @@ export function PeriodCard({
             router.refresh();
           }}
           onClose={() => setEditing(false)}
+          onDelete={() => setConfirming(true)}
+          deleteLabel="Delete period"
         />
 
         <EditDrawer
@@ -104,6 +110,19 @@ export function PeriodCard({
             router.refresh();
           }}
           onClose={() => setAdding(false)}
+        />
+
+        <ConfirmDialog
+          open={confirming}
+          title="Delete period?"
+          message={`Delete "${period.name}"? This permanently deletes the period and everything inside it. This can't be undone.`}
+          onConfirm={async () => {
+            await onDelete(period.id);
+            setConfirming(false);
+            setEditing(false);
+            router.refresh();
+          }}
+          onCancel={() => setConfirming(false)}
         />
       </div>
     </li>

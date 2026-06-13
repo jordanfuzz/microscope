@@ -1,32 +1,48 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { InlineEditableText } from "./InlineEditableText";
-import { updateEvent } from "@/app/actions/events";
+import { ConfirmDialog } from "./ConfirmDialog";
+import { updateEvent, deleteEvent } from "@/app/actions/events";
 
 export function EventHeader({
   eventId,
+  timelineId,
   name,
   description,
   date,
 }: {
   eventId: string;
+  timelineId: string;
   name: string;
   description: string | null;
   date: string | null;
 }) {
   const router = useRouter();
+  const [confirming, setConfirming] = useState(false);
+
   return (
     <header className="timeline-header">
-      <InlineEditableText
-        as="h1"
-        ariaLabel="Event name"
-        value={name}
-        onSave={async (next) => {
-          await updateEvent(eventId, { name: next });
-          router.refresh();
-        }}
-      />
+      <div className="header-titlebar">
+        <InlineEditableText
+          as="h1"
+          ariaLabel="Event name"
+          value={name}
+          onSave={async (next) => {
+            await updateEvent(eventId, { name: next });
+            router.refresh();
+          }}
+        />
+        <button
+          type="button"
+          className="btn-danger-ghost"
+          aria-label="Delete event"
+          onClick={() => setConfirming(true)}
+        >
+          Delete
+        </button>
+      </div>
       <InlineEditableText
         ariaLabel="Event description"
         value={description ?? ""}
@@ -44,6 +60,16 @@ export function EventHeader({
           await updateEvent(eventId, { date: next });
           router.refresh();
         }}
+      />
+      <ConfirmDialog
+        open={confirming}
+        title="Delete event?"
+        message={`Delete "${name}"? This permanently deletes the event and everything inside it. This can't be undone.`}
+        onConfirm={async () => {
+          await deleteEvent(eventId);
+          router.push(`/timelines/${timelineId}`);
+        }}
+        onCancel={() => setConfirming(false)}
       />
     </header>
   );

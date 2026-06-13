@@ -17,6 +17,8 @@ type EditDrawerProps = {
   onSubmit: (values: Record<string, string>) => void | Promise<void>;
   onClose: () => void;
   submitLabel?: string;
+  onDelete?: () => void;
+  deleteLabel?: string;
 };
 
 export function EditDrawer({ open, ...rest }: EditDrawerProps) {
@@ -30,6 +32,8 @@ function EditDrawerInner({
   onSubmit,
   onClose,
   submitLabel = "Save",
+  onDelete,
+  deleteLabel = "Delete",
 }: Omit<EditDrawerProps, "open">) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((f) => [f.name, f.value])),
@@ -67,6 +71,11 @@ function EditDrawerInner({
           </label>
         ))}
         <div className="drawer-actions">
+          {onDelete && (
+            <button type="button" className="btn-danger drawer-delete" onClick={onDelete}>
+              {deleteLabel}
+            </button>
+          )}
           <button type="button" className="btn-ghost" onClick={onClose}>
             Cancel
           </button>

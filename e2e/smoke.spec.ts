@@ -40,3 +40,27 @@ test("create timeline -> period -> event -> scene and read it", async ({ page })
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("We are undone.")).toBeVisible();
 });
+
+test("delete a timeline: cancel keeps it, confirm removes it", async ({ page }) => {
+  const name = `Doomed World ${Date.now()}`;
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "+ New Timeline" }).click();
+  await page.getByLabel("Name").fill(name);
+  await page.getByRole("button", { name: "Save" }).click();
+
+  await page.getByRole("link", { name }).last().click();
+  await page.waitForURL(/\/timelines\//);
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+
+  // Cancel must NOT delete.
+  await page.getByRole("button", { name: "Delete timeline" }).click();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+
+  // Confirm deletes and returns to the home list.
+  await page.getByRole("button", { name: "Delete timeline" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.waitForURL("**/");
+  await expect(page.getByRole("link", { name })).toHaveCount(0);
+});

@@ -11,7 +11,10 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const event = await prisma.event.findUnique({
     where: { id },
-    include: { scenes: { orderBy: { position: "asc" }, select: { id: true, title: true } } },
+    include: {
+      scenes: { orderBy: { position: "asc" }, select: { id: true, title: true } },
+      period: { select: { timelineId: true } },
+    },
   });
   if (!event) notFound();
 
@@ -25,7 +28,13 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   return (
     <div>
       <Breadcrumbs trail={trail} />
-      <EventHeader eventId={id} name={event.name} description={event.description} date={event.date} />
+      <EventHeader
+        eventId={id}
+        timelineId={event.period.timelineId}
+        name={event.name}
+        description={event.description}
+        date={event.date}
+      />
       {event.scenes.length === 0 ? (
         <p className="muted">No scenes yet.</p>
       ) : (

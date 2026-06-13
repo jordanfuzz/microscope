@@ -79,5 +79,8 @@ export async function moveEvent(
 }
 
 export async function deleteEvent(id: string) {
-  await prisma.event.delete({ where: { id } });
+  const event = await prisma.event.delete({ where: { id } });
+  const timelineId = await timelineIdForPeriod(event.periodId);
+  revalidatePath(`/timelines/${timelineId}`);
+  revalidatePath(`/events/${id}`);
 }
