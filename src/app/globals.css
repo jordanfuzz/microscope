@@ -64,6 +64,7 @@ a:hover { text-decoration: underline; }
 .period-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 12px; }
 .period-card { display: flex; flex-direction: column; gap: 8px; }
 .period-head { display: flex; align-items: center; gap: 10px; }
+.period-toggle { display: inline-flex; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
 .period-chevron { color: var(--muted); font-size: 13px; }
 .period-title { margin: 0; font-size: 18px; }
 .period-head-spacer { flex: 1; }

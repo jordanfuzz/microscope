@@ -30,7 +30,18 @@ export function PeriodCard({
   return (
     <li className="card period-card card-clickable" onClick={() => setExpanded((v) => !v)}>
       <div className="period-head">
-        <span className="period-chevron" aria-hidden="true">{expanded ? "▾" : "▸"}</span>
+        <button
+          type="button"
+          className="period-toggle"
+          aria-expanded={expanded}
+          aria-label={expanded ? "Collapse period" : "Expand period"}
+          onClick={(e) => {
+            e.stopPropagation();
+            setExpanded((v) => !v);
+          }}
+        >
+          <span className="period-chevron" aria-hidden="true">{expanded ? "▾" : "▸"}</span>
+        </button>
         <h2 className="period-title">{period.name}</h2>
         {period.date && <span className="period-date">{period.date}</span>}
         <span className="period-head-spacer" />

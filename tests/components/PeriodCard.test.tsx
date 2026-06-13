@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PeriodCard } from "@/components/PeriodCard";
@@ -22,6 +22,10 @@ const actions = {
 };
 
 describe("PeriodCard", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("shows the period name and date, and hides events until expanded", () => {
     render(<PeriodCard period={period} {...actions} />);
     expect(screen.getByText("The Long War")).toBeInTheDocument();
@@ -74,5 +78,14 @@ describe("PeriodCard", () => {
       description: "",
       date: "Year 401",
     });
+  });
+
+  it("exposes a keyboard-accessible expand toggle with aria-expanded", async () => {
+    render(<PeriodCard period={period} {...actions} />);
+    const toggle = screen.getByRole("button", { name: "Expand period" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Collapse period" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: /First Siege/ })).toBeInTheDocument();
   });
 });
