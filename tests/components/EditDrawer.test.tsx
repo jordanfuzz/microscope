@@ -98,6 +98,23 @@ describe("EditDrawer", () => {
     expect(onSubmit).toHaveBeenCalledWith({ name: "The Founding", color: "gold" });
   });
 
+  it("does not wrap the color grid in a <label> (would propagate hover to the None button)", () => {
+    render(
+      <EditDrawer
+        open
+        title="New Event"
+        fields={[{ name: "color", label: "Color", value: "", type: "color" }]}
+        onSubmit={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    // A <label> associates with its first labelable descendant (the None button),
+    // and browsers propagate :hover from the label to that control — so the color
+    // field must not be a <label>.
+    const grid = screen.getByRole("radiogroup", { name: "Color" });
+    expect(grid.closest("label")).toBeNull();
+  });
+
   it("resets fields to their defaults each time it reopens", async () => {
     function Harness() {
       const [open, setOpen] = useState(true);
