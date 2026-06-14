@@ -1,4 +1,6 @@
 .superpowers/
+.claude/settings.local.json
+.claude/*.local.json
 node_modules/
 /.next/
 /out/
