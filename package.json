@@ -9,6 +9,8 @@
     "lint": "eslint",
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset --force",
+    "db:backup": "node scripts/backup-db.mjs",
+    "db:restore": "node scripts/restore-db.mjs",
     "postinstall": "prisma generate",
     "test": "cross-env DATABASE_URL=file:./test.db vitest run",
     "test:watch": "npm run pretest && cross-env DATABASE_URL=file:./test.db vitest",
