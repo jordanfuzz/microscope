@@ -20,6 +20,7 @@ const actions = {
   onUpdate: vi.fn().mockResolvedValue(undefined),
   onAddEvent: vi.fn().mockResolvedValue(undefined),
   onDelete: vi.fn().mockResolvedValue(undefined),
+  onMoveEvent: vi.fn().mockResolvedValue(undefined),
 };
 
 describe("PeriodCard", () => {
@@ -49,7 +50,7 @@ describe("PeriodCard", () => {
 
   it("opens the edit drawer with current values and saves name/description/date", async () => {
     const onUpdate = vi.fn().mockResolvedValue(undefined);
-    render(<PeriodCard period={period} onUpdate={onUpdate} onAddEvent={vi.fn()} onDelete={vi.fn()} />);
+    render(<PeriodCard period={period} onUpdate={onUpdate} onAddEvent={vi.fn()} onDelete={vi.fn()} onMoveEvent={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Edit period" }));
     expect(screen.getByLabelText("Date")).toHaveValue("Year 400");
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -68,7 +69,7 @@ describe("PeriodCard", () => {
 
   it("adds an event with a date through the add-event drawer", async () => {
     const onAddEvent = vi.fn().mockResolvedValue(undefined);
-    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} onDelete={vi.fn()} />);
+    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} onDelete={vi.fn()} onMoveEvent={vi.fn()} />);
     await userEvent.click(screen.getByText("The Long War")); // expand
     await userEvent.click(screen.getByRole("button", { name: "+ Add Event" }));
     await userEvent.type(screen.getByLabelText("Name"), "Third Siege");
@@ -84,7 +85,7 @@ describe("PeriodCard", () => {
 
   it("adds an event with a chosen color", async () => {
     const onAddEvent = vi.fn().mockResolvedValue(undefined);
-    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} onDelete={vi.fn()} />);
+    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={onAddEvent} onDelete={vi.fn()} onMoveEvent={vi.fn()} />);
     await userEvent.click(screen.getByText("The Long War")); // expand
     await userEvent.click(screen.getByRole("button", { name: "+ Add Event" }));
     await userEvent.type(screen.getByLabelText("Name"), "Fourth Siege");
@@ -113,9 +114,15 @@ describe("PeriodCard", () => {
     expect(screen.getByRole("button", { name: "Delete period" })).toBeInTheDocument();
   });
 
+  it("shows a drag handle for each event when expanded", async () => {
+    render(<PeriodCard period={period} {...actions} />);
+    await userEvent.click(screen.getByText("The Long War")); // expand
+    expect(screen.getAllByRole("button", { name: "Drag to reorder" })).toHaveLength(2);
+  });
+
   it("deletes the period after confirmation", async () => {
     const onDelete = vi.fn().mockResolvedValue(undefined);
-    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={vi.fn()} onDelete={onDelete} />);
+    render(<PeriodCard period={period} onUpdate={vi.fn()} onAddEvent={vi.fn()} onDelete={onDelete} onMoveEvent={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Edit period" }));
     await userEvent.click(screen.getByRole("button", { name: "Delete period" }));
     expect(onDelete).not.toHaveBeenCalled();
