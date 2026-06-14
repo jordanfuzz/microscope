@@ -9,6 +9,7 @@ export function PeriodListClient({
   onUpdate,
   onAddEvent,
   onMove,
+  onMoveEvent,
   onDelete,
 }: {
   periods: PeriodWithEvents[];
@@ -18,6 +19,7 @@ export function PeriodListClient({
     input: { name: string; description: string; date: string; color: string },
   ) => Promise<void>;
   onMove: (id: string, neighbors: { beforeId: string | null; afterId: string | null }) => Promise<void>;
+  onMoveEvent: (id: string, neighbors: { beforeId: string | null; afterId: string | null }) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }) {
   const router = useRouter();
@@ -34,7 +36,7 @@ export function PeriodListClient({
       >
         {periods.map((p) => (
           <SortableRow key={p.id} id={p.id}>
-            <PeriodCard period={p} onUpdate={onUpdate} onAddEvent={onAddEvent} onDelete={onDelete} />
+            <PeriodCard period={p} onUpdate={onUpdate} onAddEvent={onAddEvent} onDelete={onDelete} onMoveEvent={onMoveEvent} />
           </SortableRow>
         ))}
       </SortableList>

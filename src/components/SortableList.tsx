@@ -11,6 +11,7 @@ import {
 import {
   SortableContext,
   verticalListSortingStrategy,
+  rectSortingStrategy,
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -46,16 +47,39 @@ export function SortableRow({ id, children }: { id: string; children: React.Reac
   );
 }
 
+/**
+ * Whole-element draggable for grid layouts: the entire card is the drag
+ * surface (no handle). A sub-threshold click still reaches inner links,
+ * because the shared PointerSensor only activates after a 4px drag.
+ */
+export function SortableCard({ id, children }: { id: string; children: React.ReactNode }) {
+  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
+  return (
+    <div
+      ref={setNodeRef}
+      className="sortable-card"
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      {...attributes}
+      {...listeners}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function SortableList({
   ids,
   onMove,
+  strategy = "vertical",
   children,
 }: {
   ids: string[];
   onMove: (movedId: string, neighbors: { beforeId: string | null; afterId: string | null }) => void | Promise<void>;
+  strategy?: "vertical" | "grid";
   children: React.ReactNode;
 }) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
+  const sortingStrategy = strategy === "grid" ? rectSortingStrategy : verticalListSortingStrategy;
 
   function handleDragEnd(e: DragEndEvent) {
     const { active, over } = e;
@@ -66,7 +90,7 @@ export function SortableList({
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+      <SortableContext items={ids} strategy={sortingStrategy}>
         {children}
       </SortableContext>
     </DndContext>

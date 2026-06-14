@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { breadcrumbsForEvent } from "@/lib/breadcrumbs";
 import { EventHeader } from "@/components/EventHeader";
-import { SceneCard } from "@/components/SceneCard";
+import { SceneListClient } from "@/components/SceneListClient";
 import { AddSceneButton } from "@/components/AddSceneButton";
-import { createScene } from "@/app/actions/scenes";
+import { createScene, moveScene } from "@/app/actions/scenes";
 
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -24,6 +24,13 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     "use server";
     await createScene({ eventId: id, title: input.title, color: input.color });
   }
+  async function onMoveScene(
+    sceneId: string,
+    neighbors: { beforeId: string | null; afterId: string | null },
+  ) {
+    "use server";
+    await moveScene(sceneId, neighbors);
+  }
 
   return (
     <div>
@@ -39,11 +46,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
       {event.scenes.length === 0 ? (
         <p className="muted">No scenes yet.</p>
       ) : (
-        <ul className="card-grid">
-          {event.scenes.map((s) => (
-            <SceneCard key={s.id} scene={s} />
-          ))}
-        </ul>
+        <SceneListClient scenes={event.scenes} onMove={onMoveScene} />
       )}
       <div style={{ marginTop: 16 }}>
         <AddSceneButton onAddScene={onAddScene} />

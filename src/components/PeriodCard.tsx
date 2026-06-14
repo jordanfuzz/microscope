@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EventCard, type EventSummary } from "./EventCard";
+import { SortableList, SortableRow } from "./SortableList";
 import { EditDrawer } from "./EditDrawer";
 import { ConfirmDialog } from "./ConfirmDialog";
 
@@ -19,6 +20,7 @@ export function PeriodCard({
   onUpdate,
   onAddEvent,
   onDelete,
+  onMoveEvent,
 }: {
   period: PeriodWithEvents;
   onUpdate: (id: string, input: { name?: string; description?: string; date?: string }) => Promise<void>;
@@ -27,6 +29,7 @@ export function PeriodCard({
     input: { name: string; description: string; date: string; color: string },
   ) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
+  onMoveEvent: (id: string, neighbors: { beforeId: string | null; afterId: string | null }) => Promise<void>;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -69,9 +72,19 @@ export function PeriodCard({
       {expanded && (
         <div className="period-events" onClick={(e) => e.stopPropagation()}>
           <ul className="event-list">
-            {period.events.map((e) => (
-              <EventCard key={e.id} event={e} />
-            ))}
+            <SortableList
+              ids={period.events.map((e) => e.id)}
+              onMove={async (id, neighbors) => {
+                await onMoveEvent(id, neighbors);
+                router.refresh();
+              }}
+            >
+              {period.events.map((e) => (
+                <SortableRow key={e.id} id={e.id}>
+                  <EventCard event={e} />
+                </SortableRow>
+              ))}
+            </SortableList>
           </ul>
           <button className="btn-ghost" onClick={() => setAdding(true)}>
             + Add Event
