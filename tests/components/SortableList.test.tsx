@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { neighborsAfterMove } from "@/components/SortableList";
 import { render, screen } from "@testing-library/react";
-import { SortableList, SortableCard } from "@/components/SortableList";
+import { neighborsAfterMove, SortableList, SortableCard } from "@/components/SortableList";
 
 describe("neighborsAfterMove", () => {
   const ids = ["a", "b", "c", "d"];
