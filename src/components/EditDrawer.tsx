@@ -53,15 +53,21 @@ function EditDrawerInner({
     <div className="drawer-overlay" onClick={onClose}>
       <form className="drawer" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
         <h2 className="drawer-title">{title}</h2>
-        {fields.map((f) => (
-          <label key={f.name} className="drawer-field">
-            <span className="label">{f.label}</span>
-            {f.type === "color" ? (
+        {fields.map((f) =>
+          f.type === "color" ? (
+            // Not a <label>: a label associates with its first labelable
+            // descendant (the None button) and propagates :hover to it.
+            <div key={f.name} className="drawer-field">
+              <span className="label">{f.label}</span>
               <ColorSwatchGrid
                 value={values[f.name] || null}
                 onChange={(next) => setValues({ ...values, [f.name]: next ?? "" })}
               />
-            ) : f.multiline ? (
+            </div>
+          ) : (
+          <label key={f.name} className="drawer-field">
+            <span className="label">{f.label}</span>
+            {f.multiline ? (
               <textarea
                 rows={4}
                 placeholder={f.placeholder}
