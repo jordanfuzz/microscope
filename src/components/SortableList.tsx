@@ -18,7 +18,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useRef } from "react";
 
 /** Pointer travel (px) that turns a press into a drag rather than a click. */
-const DRAG_ACTIVATION_DISTANCE = 4;
+const DRAG_ACTIVATION_DISTANCE = 8;
 
 /**
  * Given the current id order, the dragged id, and its target index,

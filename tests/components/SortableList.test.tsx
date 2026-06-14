@@ -47,6 +47,21 @@ describe("SortableCard", () => {
     expect(notCancelled).toBe(false);
   });
 
+  it("allows a click with minor pointer drift to navigate", () => {
+    render(
+      <SortableList ids={["a"]} onMove={() => {}} strategy="grid">
+        <SortableCard id="a">
+          <a href="#scene">go</a>
+        </SortableCard>
+      </SortableList>,
+    );
+    const link = screen.getByText("go");
+    fireEvent.pointerDown(link, { clientX: 0, clientY: 0 });
+    // A few pixels of drift during a click should still count as a click.
+    const notCancelled = fireEvent.click(link, { clientX: 5, clientY: 0 });
+    expect(notCancelled).toBe(true);
+  });
+
   it("allows a plain click with no drag movement to navigate", () => {
     render(
       <SortableList ids={["a"]} onMove={() => {}} strategy="grid">
